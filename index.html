@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Now Playing - Movie Trailers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="video-wrapper" id="heroVideoWrapper">
+      <div class="video-fallback" id="heroFallback"></div>
+      <iframe
+        id="heroVideo"
+        title="Movie trailer"
+        src=""
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content" id="heroContent">
+      <p class="eyebrow">Now Playing</p>
+      <h1 id="heroTitle">로딩 중...</h1>
+      <p id="heroOverview" class="overview"></p>
+      <div class="meta">
+        <span id="heroRelease"></span>
+        <span id="heroRating"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="filters">
+      <h2>장르로 골라보기</h2>
+      <div class="genre-buttons" id="genreButtons"></div>
+    </section>
+
+    <section class="grid" id="moviesGrid" aria-live="polite"></section>
+
+    <section class="recommendations">
+      <div class="section-head">
+        <h2>장르별 추천 리스트</h2>
+        <p class="section-sub">현재 상영작 중 평점 상위작을 장르별로 모았어요.</p>
+      </div>
+      <div class="recommend-rows" id="recommendRows"></div>
+    </section>
+  </main>
+
+  <template id="movieCardTemplate">
+    <article class="card">
+      <div class="poster-wrap">
+        <img class="poster" alt="" />
+        <div class="rating-badge"></div>
+      </div>
+      <div class="card-body">
+        <h3 class="title"></h3>
+        <p class="date"></p>
+      </div>
+    </article>
+  </template>
+
+  <template id="recommendCardTemplate">
+    <article class="recommend-card">
+      <div class="rec-poster-wrap">
+        <img class="rec-poster" alt="" />
+        <div class="rec-rating"></div>
+      </div>
+      <div class="rec-info">
+        <p class="rec-title"></p>
+        <p class="rec-date"></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+
